@@ -2,8 +2,8 @@
 
 Proves in exact integer arithmetic that the maximum number of non-bonded H-H
 contacts for S85 on Z^2 is C_max(S85) = 53 (minimum energy E_min(S85) = -53):
-  1. Upper bound C <= 53: Any set S of m = 59 vertices in Z^2 spanning w columns
-     and h rows satisfies w * h >= m, hence w + h >= 16 (since 15^2 = 225 < 4*59 = 236).
+  1. Upper bound C <= 53: Any set S of m = 59 vertices in Z^2 with w occupied columns
+     and h occupied rows satisfies w * h >= m, hence w + h >= 16 (since 15^2 = 225 < 4*59 = 236).
      Row-by-row and column-by-column edge counting gives at most (m - h) + (m - w)
      <= 2*m - 16 = 102 induced edges. Since any valid fold is injective, the 49
      bonded H-H pairs occupy 49 distinct induced edges disjoint from non-bonded
@@ -30,7 +30,7 @@ def prove_upper_bound(seq):
     m = sum(1 for ch in seq if ch == "H")
     bonded_hh = sum(1 for i in range(n - 1) if seq[i] == "H" and seq[i + 1] == "H")
 
-    # For any non-empty finite S subset Z^2 of size m spanning w columns and h rows,
+    # For any non-empty finite S subset Z^2 of size m with w occupied columns and h occupied rows,
     # S subset X x Y implies w * h >= m.
     # For each w in 1..m, the minimum possible h is ceil(m / w).
     min_w_plus_h = min(w + (m + w - 1) // w for w in range(1, m + 1))
