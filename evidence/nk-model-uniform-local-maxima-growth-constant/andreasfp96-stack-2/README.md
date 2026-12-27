@@ -27,7 +27,7 @@ All verification arithmetic in `run.py` uses exact `fractions.Fraction` rational
    - Using an explicit degree-10 rational piecewise test function $(g_{\mathrm{low}}, g_{\mathrm{high}})$, `run.py` computes $T_2(g)$ exactly to degree $D = 14$.
    - Each triangle $T_{\mathrm{low}}, T_{\mathrm{high}}$ is subdivided into $4 \times 4 = 16$ sub-triangles ($32$ sub-triangles covering $[0,1]^2$). On each sub-triangle, $g$ and $T_2(g)$ are converted exactly to the degree-$14$ triangular Bernstein basis.
    - All Bernstein coefficients of $g$ on all 32 sub-triangles are verified strictly positive ($g > 0$ on $[0,1]^2$).
-   - By Krein–Rutman / Jentzsch (since $T_2^2$ has a strictly positive continuous kernel on $[0,1]^2$), the adjoint $T_2^*$ has a strictly positive principal eigenfunction $\psi > 0$, so taking $\langle \psi, \cdot \rangle$ on $\ell\, g \le T_2 g \le u\, g$ yields $\ell \le \lambda_2 \le u$.
+   - By Krein–Rutman / Jentzsch (since $T_2^2$ has a continuous kernel on $[0,1]^2$ that is strictly positive almost everywhere — vanishing only when $x=y=z=0$ — which suffices for the adjoint comparison), the adjoint $T_2^*$ has a strictly positive principal eigenfunction $\psi > 0$, so taking $\langle \psi, \cdot \rangle$ on $\ell\, g \le T_2 g \le u\, g$ yields $\ell \le \lambda_2 \le u$.
 
 ## Runtime
 
